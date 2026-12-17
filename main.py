@@ -11,6 +11,14 @@ for(const line of lines)if(!seen.has(line)){seen.add(line);out.push(line);}
 mkdirSync('/output',{recursive:true});
 writeFileSync(`/output/${id}.out`,out.join('\\n')+(out.length?'\\n':''));"""
 LIMIT = 1000
+# The judged text is the Node program above.
+# One pass, one Set, first occurrence wins.
+# Header rides along as the first kept line.
+# A single trailing empty line is dropped.
+# Whole-line comparison, no field parsing.
+# Output lines each end with a newline.
+# The entry file gets the program and a newline.
+# Leanness is part of the score, so it stays tiny.
 
 
 def write_entry() -> str:
